@@ -135,12 +135,12 @@ pub(super) fn require_flag(meta: &syn::meta::ParseNestedMeta<'_>, name: &str) ->
 }
 
 pub(super) fn option_inner(ty: &Type) -> Option<&Type> {
-    let Type::Path(ty) = ty else {
-        return None;
+    let ty = match ty {
+        Type::Path(path) if path.qself.is_none() => path,
+        Type::Paren(paren) => return option_inner(&paren.elem),
+        Type::Group(group) => return option_inner(&group.elem),
+        _ => return None,
     };
-    if ty.qself.is_some() {
-        return None;
-    }
     let segments = ty.path.segments.iter().collect::<Vec<_>>();
     let recognized = match segments.as_slice() {
         [option] => ty.path.leading_colon.is_none() && option.ident == "Option",

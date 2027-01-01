@@ -49,12 +49,38 @@ fn recognizes_only_the_declared_option_spellings() {
         "Option<u8>",
         "core::option::Option<u8>",
         "::std::option::Option<u8>",
+        "(Option<u8>)",
+        "((::core::option::Option<u8>))",
     ] {
         assert!(option_inner(&syn::parse_str::<Type>(spelling).unwrap()).is_some());
     }
-    for spelling in ["Optional<u8>", "some::Option<u8>", "&Option<u8>"] {
+    for spelling in [
+        "Optional<u8>",
+        "some::Option<u8>",
+        "&Option<u8>",
+        "(some::Option<u8>)",
+        "(&Option<u8>)",
+        "(::Option<u8>)",
+        "(Option<u8>,)",
+    ] {
         assert!(option_inner(&syn::parse_str::<Type>(spelling).unwrap()).is_none());
     }
+}
+
+#[test]
+fn invisible_type_groups_preserve_option_recognition() {
+    let grouped = |ty| {
+        Type::Group(syn::TypeGroup {
+            group_token: Default::default(),
+            elem: Box::new(ty),
+        })
+    };
+    let optional = grouped(syn::parse_str("(Option<u8>)").unwrap());
+    let inner = syn::parse_str::<Type>("u8").unwrap();
+    assert_eq!(option_inner(&optional), Some(&inner));
+
+    let unrelated = grouped(syn::parse_str("(some::Option<u8>)").unwrap());
+    assert!(option_inner(&unrelated).is_none());
 }
 
 #[test]

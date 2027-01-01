@@ -30,7 +30,7 @@ root = "syn"
 reason = "Reviewed public library target of the existing locked parser/emission dependency."
 [dependencies.crate_root.source]
 kind = "registry"
-requirement = "2"
+requirement = "2.0.100"
 
 [[dependencies.crate_root]]
 package = "proc-macro2"

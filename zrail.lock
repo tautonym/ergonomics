@@ -2,7 +2,7 @@
 schema = 3
 semantics = 6
 producer = "0.0.3-rc.8"
-contract_sha256 = "12090fc7c2f740e6f17845d6235b0e6c02a7aa40f342831ec334ef335834b0b5"
+contract_sha256 = "4e4597ea9648288cb5e814081fa1fb5adfa1a92e68cf9f2369ba77ca705f1793"
 ratchet = []
 
 [analysis]
@@ -17,15 +17,15 @@ targets = 170
 physical_rust_files = 908
 base_source_contexts = 1182
 derived_source_contexts = 0
-source_facts = 247470
-projection_queries = 190254938
+source_facts = 247664
+projection_queries = 192760276
 projected_facts = 3
 unresolved_bindings = 0
 analyzer_semantics = 6
 
 [[analysis.contract_source]]
 path = "zrail.toml"
-sha256 = "8b3358de76ce688436d0438a1ff0c9a5d25fd1de4640482d59948d796b25f650"
+sha256 = "5e8f84b3ca2a239afec12f047a3758d8f8fa1fab19bac80b9e869b3e19837fcb"
 
 [[package]]
 name = "ergonomics"
@@ -89,7 +89,7 @@ features = [
 
 [package.dependency.source]
 kind = "registry"
-requirement = "2"
+requirement = "2.0.100"
 
 [[package]]
 name = "ergonomics-reference"
@@ -111,7 +111,7 @@ requirement = "=0.32.0"
 [[macro_implementation]]
 package = "ergonomics"
 directory = "crates/ergonomics"
-inputs_sha256 = "86ea9a4f55d571781d32a71e063e1b52ac68a830a71ed543fe5969aeabd06fa1"
+inputs_sha256 = "a7d6b437f2e5dad60a2dc2fc1c1fc81e4751e0518b8fb3b5008759b6e8da5358"
 
 [[macro_source]]
 allowance = "format_ident"

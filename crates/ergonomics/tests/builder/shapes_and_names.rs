@@ -33,6 +33,39 @@ fn qualified_option_spellings_support_both_setters() {
     assert!(value.label.is_none());
 }
 
+mod parenthesized_options {
+    #![allow(unused_parens)]
+
+    use ergonomics::Builder;
+
+    #[derive(Builder)]
+    struct ParenthesizedOptions {
+        value: (Option<u8>),
+        #[builder(required)]
+        required: (Option<u8>),
+    }
+
+    #[test]
+    fn parenthesized_options_preserve_optional_and_required_setters() {
+        let omitted = ParenthesizedOptions::builder().required(None).build();
+        assert_eq!(omitted.value, None);
+        assert_eq!(omitted.required, None);
+
+        let supplied = ParenthesizedOptions::builder()
+            .value(7)
+            .required(Some(8))
+            .build();
+        assert_eq!(supplied.value, Some(7));
+        assert_eq!(supplied.required, Some(8));
+
+        let explicit = ParenthesizedOptions::builder()
+            .maybe_value(None)
+            .required(None)
+            .build();
+        assert_eq!(explicit.value, None);
+    }
+}
+
 #[derive(Builder)]
 struct Keywords {
     r#type: u8,
