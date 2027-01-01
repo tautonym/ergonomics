@@ -1,0 +1,13 @@
+mod api {
+    pub mod nested {
+        #[derive(ergonomics::Access)]
+        pub struct Record {
+            #[get(option_ref, vis = pub(super))]
+            pub value: Option<u8>,
+        }
+    }
+}
+fn main() {
+    let record = api::nested::Record { value: Some(7) };
+    let _ = record.value();
+}

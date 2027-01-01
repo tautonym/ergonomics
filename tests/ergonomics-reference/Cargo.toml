@@ -1,0 +1,14 @@
+[package]
+name = "ergonomics-reference"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "Apache-2.0"
+description = "Executable reference modules for the ergonomics public APIs"
+publish = false
+
+[dependencies]
+ergonomics = { path = "../../crates/ergonomics", version = "=0.32.0" }
+
+[lints]
+workspace = true

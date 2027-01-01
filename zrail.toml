@@ -1,0 +1,626 @@
+# Generated from zrail 0.0.3-rc.8: zrail init --preset zsumz.
+# Every size role is tightened to 299 for a literal fewer-than-300 limit.
+schema = 2
+adapters = ["rust"]
+
+[repository]
+roots = ["."]
+exclude = []
+workspace_members = "exact"
+nested_git = "deny"
+submodules = "deny"
+symlinks = "inside"
+
+[dependencies]
+mode = "locked"
+unassigned_packages = "allow"
+cycles = "deny"
+
+[[dependencies.crate_root]]
+package = "quote"
+root = "quote"
+reason = "Reviewed public library target of the existing locked parser/emission dependency."
+[dependencies.crate_root.source]
+kind = "registry"
+requirement = "1"
+
+[[dependencies.crate_root]]
+package = "syn"
+root = "syn"
+reason = "Reviewed public library target of the existing locked parser/emission dependency."
+[dependencies.crate_root.source]
+kind = "registry"
+requirement = "2"
+
+[[dependencies.crate_root]]
+package = "proc-macro2"
+root = "proc_macro2"
+reason = "Reviewed public library target of the existing locked parser/emission dependency."
+[dependencies.crate_root.source]
+kind = "registry"
+requirement = "1"
+
+[source.rust]
+module_docs = "allow"
+facades = "allow"
+entrypoints = "allow"
+tests = "sibling"
+
+[source.rust.macros]
+mode = "deny-unreviewed"
+
+[source.rust.hygiene]
+unsafe = "allow"
+lint_suppressions = "allow"
+deny_methods = []
+deny_macros = []
+
+[source.rust.size.facade]
+target = 299
+hard = 299
+
+[source.rust.size.implementation]
+target = 299
+hard = 299
+
+[source.rust.size.test]
+target = 299
+hard = 299
+
+[source.rust.size.auxiliary]
+target = 299
+hard = 299
+
+# Explicit expansion review. No wildcard allowance or size/test ratchet.
+
+[[source.rust.macros.allow]]
+name = "Clone"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "Copy"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "Debug"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "Default"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "Eq"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "Hash"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "Ord"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "PartialEq"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "PartialOrd"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "assert"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "assert_eq"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "assert_ne"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "debug_assert_eq"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "format"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "matches"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "panic"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "println"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "unreachable"
+inputs = "opaque"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "vec"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "write"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "thread_local"
+inputs = "opaque"
+reason = "Rust compiler/standard-library expansion used by the implementation or behavioral tests."
+
+[[source.rust.macros.allow]]
+name = "std::pin::pin"
+inputs = "opaque"
+resolution = "conservative"
+reason = "The standard pin! macro is used for safe stack pinning in async acceptance tests and deterministic reference examples; this zrail release does not list it among recognized compiler/standard-library origins."
+
+[[source.rust.macros.allow]]
+name = "quote::quote"
+inputs = "opaque"
+reason = "Reviewed quote token-emission DSL; interpolation constructs generated Rust tokens, not ordinary host-side expressions."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "quote"
+
+[[source.rust.macros.allow]]
+name = "quote::format_ident"
+inputs = "opaque"
+reason = "Reviewed quote token-emission DSL; interpolation constructs generated Rust tokens, not ordinary host-side expressions."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "quote"
+
+[[source.rust.macros.allow]]
+name = "quote::quote_spanned"
+inputs = "opaque"
+reason = "Reviewed quote token-emission DSL; interpolation constructs generated Rust tokens, not ordinary host-side expressions."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "quote"
+
+[[source.rust.macros.allow]]
+name = "syn::Token"
+inputs = "opaque"
+reason = "Reviewed syn parser/token DSL from the locked dependency."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "syn"
+
+[[source.rust.macros.allow]]
+name = "syn::parse_quote"
+inputs = "opaque"
+reason = "Reviewed syn parser/token DSL from the locked dependency."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "syn"
+
+[[source.rust.macros.allow]]
+name = "syn::parse_quote_spanned"
+inputs = "opaque"
+reason = "Reviewed syn parser/token DSL from the locked dependency."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "syn"
+
+[[source.rust.macros.allow]]
+name = "syn::parenthesized"
+inputs = "opaque"
+reason = "Reviewed syn parser/token DSL from the locked dependency."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "syn"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Access"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Builder"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Clone"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Copy"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Debug"
+reason = "Repository-owned Debug expansion with reviewed field policies, fixed redaction without field inspection, complete shown-field bounds, and executable acceptance coverage."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Default"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Display"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::EnumCode"
+reason = "Repository-owned explicit enum-code expansion, reviewed with its macro implementation and executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Eq"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Error"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Hash"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Ord"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::PartialEq"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::FieldGroup"
+reason = "Repository-owned borrowed field collections with explicit membership/counts, native coercions, and reviewed conditional-layout and ownership tests."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Patch"
+reason = "Repository-owned typed-patch expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::PartialOrd"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Validate"
+reason = "Repository-owned borrowed record validation with reviewed callback order, exact errors, original ownership, and executable acceptance coverage."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Validated"
+reason = "Repository-owned checked value pipeline, reviewed with its implementation, recoverable rejection, and executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Value"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::Variants"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::With"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::builder"
+reason = "Repository-owned expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::delegate"
+reason = "Repository-owned selected method delegation, reviewed with explicit receiver, signature, generic, and async behavior in the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::forward"
+reason = "Repository-owned field-forwarding expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::method"
+reason = "Repository-owned inherent-method expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "ergonomics::extension"
+reason = "Repository-owned grouped extension-trait expansion, reviewed with its macro implementation and the executable acceptance suite."
+[source.rust.macros.allow.source]
+kind = "repository"
+package = "ergonomics"
+directory = "crates/ergonomics"
+ambient_inputs = "none"
+
+[[source.rust.macros.allow]]
+name = "builder"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "get"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "group"
+resolution = "conservative"
+reason = "Reviewed inert membership and view declarations consumed only by the repository-owned FieldGroup derive; no ambient input or independent execution."
+
+[[source.rust.macros.allow]]
+name = "error"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "debug"
+resolution = "conservative"
+reason = "Reviewed inert field-policy and bound syntax consumed only by the repository-owned Debug derive; no ambient inputs or independent execution."
+
+[[source.rust.macros.allow]]
+name = "display"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "code"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "variant"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "validate"
+resolution = "conservative"
+reason = "Reviewed inert field and record validation helper consumed by this repository's Validate derive; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "validated"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "value"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "with"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "patch"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "into"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "clone"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "source"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "from"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "eq"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "copy"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "partial_eq"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "ord"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "partial_ord"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "hash"
+resolution = "conservative"
+reason = "Reviewed inert derive-helper syntax consumed by this repository's procedural macros; zrail does not infer helper-attribute ownership."
+
+[[source.rust.macros.allow]]
+name = "format_ident"
+inputs = "opaque"
+reason = "Reviewed imported quote token-emission macro with exact Cargo.lock provenance."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "quote"
+
+[[source.rust.macros.allow]]
+name = "quote_spanned"
+inputs = "opaque"
+reason = "Reviewed imported quote token-emission macro with exact Cargo.lock provenance."
+[source.rust.macros.allow.source]
+kind = "cargo-lock"
+package = "quote"
+
+[[source.rust.macros.allow]]
+name = "first_discriminant"
+definition = "crates/ergonomics/tests/ordering/discriminants.rs"
+reason = "Reviewed local deterministic discriminant fixture; the exact macro definition is locked."
+
+[[source.rust.macros.allow]]
+name = "signed_boundary_enum"
+inputs = "opaque"
+definition = "crates/ergonomics/tests/ordering/discriminants.rs"
+reason = "Reviewed local deterministic discriminant fixture; the exact macro definition is locked."
+
+[[source.rust.macros.allow]]
+name = "self_discriminant_enum"
+inputs = "opaque"
+definition = "crates/ergonomics/tests/ordering_regressions.rs"
+reason = "Reviewed local deterministic discriminant fixture; the exact macro definition is locked."
+
+[[source.rust.item_macros]]
+name = "signed_boundary_enum"
+path = "crates/ergonomics/tests/ordering/discriminants.rs"
+resolution = "exact"
+manifest = "zrail/macros/signed-boundary.toml"
+reason = "Reviewed boundary fixture emits one private enum and its private values function, with no source edges."
+
+[[source.rust.item_macros]]
+name = "self_discriminant_enum"
+path = "crates/ergonomics/tests/ordering_regressions/derived_discriminants.rs"
+resolution = "exact"
+manifest = "zrail/macros/derived-discriminants.toml"
+reason = "Reviewed invocation emits the enum inside a private test module using ergonomics ordering derives and one inherent constant."
+
+[[source.rust.item_macros]]
+name = "self_discriminant_enum"
+path = "crates/ergonomics/tests/ordering_regressions/native_discriminants.rs"
+resolution = "exact"
+manifest = "zrail/macros/native-discriminants.toml"
+reason = "Reviewed invocation emits the comparison enum inside a private test module using builtin derives and one inherent constant."
+

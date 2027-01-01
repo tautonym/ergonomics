@@ -1,0 +1,43 @@
+{
+  "version": "0.0.3-rc.8",
+  "repository": "https://github.com/zsumz/zrail",
+  "commit": "5a368379360104ca19745326cfcef48d22a6452b",
+  "release": "https://github.com/zsumz/zrail/releases/tag/v0.0.3-rc.8",
+  "artifacts": {
+    "aarch64-apple-darwin": {
+      "filename": "zrail-0.0.3-rc.8-aarch64-apple-darwin.tar.gz",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-aarch64-apple-darwin.tar.gz",
+      "sha256": "73818dcc4e68c51433c91a4049e36a057b84e33656f0ceec9743c106009c182b"
+    },
+    "aarch64-unknown-linux-gnu": {
+      "filename": "zrail-0.0.3-rc.8-aarch64-unknown-linux-gnu.tar.gz",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "c85914b9f125af00e24dfac7e0f3796a331fc61fba9265f7986678efd554d22b"
+    },
+    "aarch64-unknown-linux-musl": {
+      "filename": "zrail-0.0.3-rc.8-aarch64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "c8219fb56fbac3afed0e786bd43908e778bd740eeb2da45f4aeddf2d87580641"
+    },
+    "x86_64-apple-darwin": {
+      "filename": "zrail-0.0.3-rc.8-x86_64-apple-darwin.tar.gz",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-x86_64-apple-darwin.tar.gz",
+      "sha256": "2c6fc5a489f0dcc829ce615702e9eabae528f5f90edccb39f3e1d87132e4415b"
+    },
+    "x86_64-pc-windows-msvc": {
+      "filename": "zrail-0.0.3-rc.8-x86_64-pc-windows-msvc.zip",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-x86_64-pc-windows-msvc.zip",
+      "sha256": "b5e98f49ffa9f153867cc1602ff14840762d14da220919232b4f47e866821ca6"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "filename": "zrail-0.0.3-rc.8-x86_64-unknown-linux-gnu.tar.gz",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "8ad0790d71fd9727a3e725a162038ed13cbca947bdd06a83b9c975af57bd3b57"
+    },
+    "x86_64-unknown-linux-musl": {
+      "filename": "zrail-0.0.3-rc.8-x86_64-unknown-linux-musl.tar.gz",
+      "url": "https://github.com/zsumz/zrail/releases/download/v0.0.3-rc.8/zrail-0.0.3-rc.8-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "8b7a32fc77c2c891693ac05b44c7b6f25f60ba9b913fcb0a0855a55dfa799be7"
+    }
+  }
+}

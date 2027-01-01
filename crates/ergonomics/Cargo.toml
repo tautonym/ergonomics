@@ -1,0 +1,20 @@
+[package]
+name = "ergonomics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Rust macros for type-safe builders, validation, field access, delegation, and trait implementations"
+keywords = ["derive", "builder", "validation", "macros", "no-std"]
+documentation = "https://docs.rs/ergonomics"
+categories = ["rust-patterns", "development-tools::procedural-macro-helpers"]
+readme = "README.md"
+include = ["Cargo.toml", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "src/**", "tests/**", "examples/**"]
+
+[dependencies]
+ergonomics-macros = { path = "../ergonomics-macros", version = "=0.32.0" }
+
+[lints]
+workspace = true
+

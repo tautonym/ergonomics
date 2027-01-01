@@ -1,0 +1,8 @@
+schema = 1
+macro_name = "self_discriminant_enum"
+invocation_sha256 = "f46454e5a6b584ad1f0cd952a89e732da238822f1e86b59ed5c82876d4dd5cd1"
+
+[[binding]]
+name = "SelfDiscriminants"
+kind = "type"
+public = true

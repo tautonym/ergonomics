@@ -1,0 +1,6 @@
+{
+  "cases": [
+    "debug_format_flatten_tuple",
+    "debug_unknown_field_policy"
+  ]
+}

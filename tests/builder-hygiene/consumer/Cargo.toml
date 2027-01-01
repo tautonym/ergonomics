@@ -1,0 +1,11 @@
+[package]
+name = "ergonomics-builder-hygiene-fixture"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+
+[dependencies]
+ergonomics = { path = "../../../crates/ergonomics" }
+first = { package = "ergonomics-hygiene-first", path = "../first" }
+second = { package = "ergonomics-hygiene-second", path = "../second" }

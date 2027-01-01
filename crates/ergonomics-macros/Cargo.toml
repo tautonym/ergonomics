@@ -1,0 +1,25 @@
+[package]
+name = "ergonomics-macros"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Procedural macros for ergonomics"
+keywords = ["derive", "builder", "macros"]
+documentation = "https://docs.rs/ergonomics-macros"
+categories = ["rust-patterns", "development-tools::procedural-macro-helpers"]
+readme = "README.md"
+include = ["Cargo.toml", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "src/**"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+syn.workspace = true
+
+[lints]
+workspace = true
+

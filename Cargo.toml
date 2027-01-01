@@ -1,0 +1,27 @@
+[workspace]
+members = ["crates/ergonomics", "crates/ergonomics-macros", "tests/ergonomics-reference"]
+exclude = [
+    "tests/builder-hygiene",
+    "tests/conditional-fields",
+    "tests/edition-2024",
+    "tests/no-std",
+    "tests/renamed-dependency",
+    "tests/ui",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.32.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/tautonym/ergonomics"
+
+[workspace.dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "extra-traits", "visit-mut"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+

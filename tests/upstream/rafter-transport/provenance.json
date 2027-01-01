@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/zraftz/rafter-transport",
+  "commit": "f9fb9e68c42c373b806edb24a6f86345a8a28002",
+  "license": "Apache-2.0",
+  "adaptation": "../../ergonomics-reference/src/adoption/adapted.rs",
+  "files": [
+    {
+      "path": "crates/rafter-transport-tls/src/endpoint/name.rs",
+      "upstream_path": "crates/rafter-transport-tls/src/endpoint/name.rs",
+      "sha256": "971ccaa5ad0717caf1aff8ee17bb9a4cbd878321f1555eeb91a9d88c68997d5f"
+    },
+    {
+      "path": "LICENSE",
+      "upstream_path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "upstream_path": "NOTICE",
+      "sha256": "6e3c728c589054c2c97b74fd8455d3bebc6f324c350ebaa5f64bf6c1baf4b41f"
+    }
+  ]
+}

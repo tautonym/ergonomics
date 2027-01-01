@@ -1,0 +1,13 @@
+schema = 1
+macro_name = "signed_boundary_enum"
+invocation_sha256 = "c801215001ea32e3d718dfef03a196e84bde200796dcf9cf8bc2332d77fe0573"
+
+[[binding]]
+name = "SignedBoundary"
+kind = "type"
+public = false
+
+[[binding]]
+name = "signed_boundary_values"
+kind = "value"
+public = false

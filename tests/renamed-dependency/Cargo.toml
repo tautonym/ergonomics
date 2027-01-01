@@ -1,0 +1,10 @@
+[package]
+name = "ergonomics-renamed-fixture"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ease = { package = "ergonomics", path = "../../crates/ergonomics" }

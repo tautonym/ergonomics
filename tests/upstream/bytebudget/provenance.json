@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/zsumz/bytebudget",
+  "commit": "bf4735a3f1551382c12f6ec1c815657c4d3388b3",
+  "license": "Apache-2.0",
+  "adaptation": "../../ergonomics-reference/src/adoption/byte_count/adapted.rs",
+  "files": [
+    {
+      "path": "src/count.rs",
+      "upstream_path": "src/count.rs",
+      "sha256": "dd87f5989b67c38f8c9e4fc61498abe50bb1749fe1d8bc6331061f43ea9fbf51"
+    },
+    {
+      "path": "LICENSE",
+      "upstream_path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ]
+}

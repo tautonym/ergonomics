@@ -1,0 +1,11 @@
+[package]
+name = "ergonomics-edition-2024-fixture"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[workspace]
+
+[dependencies]
+ergonomics = { path = "../../crates/ergonomics" }
